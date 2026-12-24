@@ -39,13 +39,13 @@ public class ModMetadataTests
 
         // Act: Mirror exact SPT Reflection Discovery
         var metadataType = modAssembly.GetTypes()
-            .FirstOrDefault(t => typeof(AbstractModMetadata).IsAssignableFrom(t) && !t.IsAbstract);
+            .FirstOrDefault(t => typeof(IModMetadata).IsAssignableFrom(t) && !t.IsAbstract);
 
         // Assert
-        metadataType.Should().NotBeNull("SPT requires a non-abstract class inheriting from AbstractModMetadata");
+        metadataType.Should().NotBeNull("SPT requires a non-abstract class implementing IModMetadata");
 
         // Act: Mirror exact SPT Instantiation via Activator
-        var instance = Activator.CreateInstance(metadataType!) as AbstractModMetadata;
+        var instance = Activator.CreateInstance(metadataType!) as IModMetadata;
 
         // Assert
         instance.Should().NotBeNull();

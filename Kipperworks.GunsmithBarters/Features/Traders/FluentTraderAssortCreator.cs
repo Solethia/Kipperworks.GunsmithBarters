@@ -1,20 +1,22 @@
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
-using SPTarkov.Server.Core.Helpers;
+using SPTarkov.Common.Models.Logging;
+using SPTarkov.Server.Core.Helpers.Items;
+using SPTarkov.Server.Core.Helpers.Quest;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Enums;
-using SPTarkov.Server.Core.Models.Utils;
-using SPTarkov.Server.Core.Services;
+using SPTarkov.Server.Core.Models.Spt.Tables;
+using SPTarkov.Server.Core.Utils.Json;
 
 namespace Kipperworks.GunsmithBarters;
 
-[Injectable(TypePriority = OnLoadOrder.PostDBModLoader + 1)]
+[Injectable(TypePriority = OnLoadOrder.TraderRegistration + 1)]
 public class FluentTraderAssortCreator(
-    DatabaseService databaseService,
+    TradersTable tradersTable,
     ISptLogger<FluentTraderAssortCreator> logger,
     ItemHelper itemHelper,
-    QuestHelper questHelper)
+    QuestMessageHelper questHelper)
 {
     private readonly List<Item> _ItemsToSell = [];
     private readonly Dictionary<string, List<List<BarterScheme>>> _BarterScheme = [];
@@ -161,7 +163,7 @@ public class FluentTraderAssortCreator(
 
     public FluentTraderAssortCreator? Export(string traderId, string gunsmithQuestName = "")
     {
-        var traderData = databaseService.GetTables().Traders.GetValueOrDefault(traderId);
+        var traderData = tradersTable.GetValueOrDefault(traderId);
         if (traderData is null)
         {
             logger.Error($"Unable to find trader with id: {traderId}");
@@ -216,7 +218,7 @@ public class FluentTraderAssortCreator(
                     ],
                     LoyaltyLevel = loyaltyLevel,
                     Target = itemBeingSold.Id,
-                    TraderId = traderData.Base.Id,
+                    TraderId = new StringOrInt(traderData.Base.Id.ToString()),
                     Type = RewardType.AssortmentUnlock,
                     Unknown = false
                 };

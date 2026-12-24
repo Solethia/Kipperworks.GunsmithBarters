@@ -59,8 +59,8 @@ public class ForgeVerificationTests
     {
         string tempRoot = Path.Combine(Path.GetTempPath(), "zip_staging_" + Guid.NewGuid());
 
-        // Replicate your exact MSBuild target folder hierarchy: SPT\user\mods\<AssemblyName>
-        string stagingModDir = Path.Combine(tempRoot, "SPT", "user", "mods", assemblyName);
+        // Replicate your exact MSBuild target folder hierarchy: SPT_Runtime\user\mods\<AssemblyName>
+        string stagingModDir = Path.Combine(tempRoot, "SPT_Runtime", "user", "mods", assemblyName);
         Directory.CreateDirectory(stagingModDir);
 
         // Copy built output files into staging
