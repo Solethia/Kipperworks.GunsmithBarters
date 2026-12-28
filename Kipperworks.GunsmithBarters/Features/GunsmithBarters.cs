@@ -1,13 +1,13 @@
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
-using SPTarkov.Server.Core.Helpers;
+using SPTarkov.Common.Models.Logging;
+using SPTarkov.Server.Core.Helpers.Server;
 using SPTarkov.Server.Core.Models.Spt.Mod;
-using SPTarkov.Server.Core.Models.Utils;
 using System.Reflection;
 
 namespace Kipperworks.GunsmithBarters;
 
-[Injectable(TypePriority = OnLoadOrder.PostDBModLoader + 1)]
+[Injectable(TypePriority = OnLoadOrder.TraderRegistration + 1)]
 public class GunsmithBarters(
     ISptLogger<GunsmithBarters> logger,
     ModHelper modHelper,
@@ -15,7 +15,7 @@ public class GunsmithBarters(
     GunsmithBarterHelper gunsmithBarterHelper)
     : IOnLoad
 {
-    public Task OnLoad()
+    public Task OnLoadAsync(CancellationToken cancellationToken)
     {
         var modMetadata = new ModMetadata();
         logger.Debug($"[{modMetadata.Name}] v{modMetadata.Version} Loading...");

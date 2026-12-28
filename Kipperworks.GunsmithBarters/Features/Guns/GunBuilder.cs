@@ -5,7 +5,7 @@ using SPTarkov.Server.Core.Utils.Cloners;
 
 namespace Kipperworks.GunsmithBarters;
 
-[Injectable(TypePriority = OnLoadOrder.PostDBModLoader + 1)]
+[Injectable(TypePriority = OnLoadOrder.TraderRegistration + 1)]
 public class GunBuilder(ICloner cloner)
 {
     private GunPreset? _Aks74nDefault;

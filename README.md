@@ -104,7 +104,7 @@ The following barters are added.
 ## Installation
 
 1. Open the Kipperworks.GunsmithBarters-v{version}.zip file 
-2. Drag the SPT folder into your root SPT installation directory.
+2. Drag the SPT_Runtime folder into your root SPT installation directory.
 3. (When updating) Overwrite any existing files if prompted. 
 
 ## Configuration
@@ -159,7 +159,7 @@ After saving the generated file, wire it into `Features/Guns/GunBuilder.cs` by a
 
 ### Prerequisites
 
-- [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
+- [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 
 ### Build
 

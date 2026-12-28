@@ -2,15 +2,15 @@ using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
-using SPTarkov.Server.Core.Services;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 
 namespace Kipperworks.GunsmithBarters;
 
-[Injectable(TypePriority = OnLoadOrder.PostDBModLoader + 1)]
+[Injectable(TypePriority = OnLoadOrder.TraderRegistration + 1)]
 public class GunsmithBarterHelper(
     FluentTraderAssortCreator fluentAssortCreator,
     GunBuilder gunBuilder,
-    DatabaseService databaseService)
+    TemplateTable templateTable)
 {
     private GunsmithBartersConfig _Config = null!;
     private Dictionary<MongoId, Quest> _Quests = null!;
@@ -18,7 +18,7 @@ public class GunsmithBarterHelper(
     public void Initialize(GunsmithBartersConfig config)
     {
         _Config = config;
-        _Quests = databaseService.GetTables().Templates.Quests;
+        _Quests = templateTable.Quests;
     }
 
     public void AddGunsmithOneBarters()
